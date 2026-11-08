@@ -25,7 +25,9 @@ APP_ID="com.adibhanna.zennotes"
 TARGET="/Applications/ZenNotes.app"
 PERSONAL_TESTS=(
   src/lib/personal-vim-mappings.test.ts
+  src/lib/personal-smooth-scroll.test.ts
   src/lib/cm-vim-display-line.test.ts
+  src/lib/cm-vim-half-page-motion.test.ts
 )
 
 step() { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }

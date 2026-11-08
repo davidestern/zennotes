@@ -4,6 +4,7 @@ import { CodeMirror, Vim } from '@replit/codemirror-vim'
 import { pixelMotionFallback } from './cm-vim-display-line'
 import { getKeymapBinding } from './keymaps'
 import { toVimSequence } from './vim-key-sequence'
+import { smoothScrollBy } from './personal-smooth-scroll'
 
 /**
  * The parts of the CM6 view the motion reads and writes. Narrow on purpose so
@@ -136,11 +137,7 @@ export function zenMoveByHalfPage(
     () => new CodeMirror.Pos(logicalTarget, head.ch)
   )
 
-  const maxTop = Math.max(0, scroller.scrollHeight - scroller.clientHeight)
-  scroller.scrollTop = Math.max(
-    0,
-    Math.min(maxTop, scroller.scrollTop + (forward ? pixels : -pixels))
-  )
+  smoothScrollBy(scroller, forward ? pixels : -pixels)
   return target
 }
 
