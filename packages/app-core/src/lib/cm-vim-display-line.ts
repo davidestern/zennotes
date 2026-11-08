@@ -7,6 +7,7 @@ import { mathBlockLineRanges } from './cm-math-render'
 import { embedBlockLineRanges } from './cm-embed-render'
 import { mermaidBlockLineRanges } from './cm-mermaid-render'
 import { coverFoldLineRanges } from './cm-cover-fold'
+import { registerPersonalVimMappings } from './personal-vim-mappings'
 
 // Minimal shape of the CodeMirror-Vim adapter + state the display-line motion
 // touches (the package's own types don't surface these helpers).
@@ -579,4 +580,5 @@ export function registerDisplayLineMotion(
     { forward: false },
     { context: 'normal', isEdit: true }
   )
+  registerPersonalVimMappings()
 }
