@@ -295,7 +295,10 @@ function AppUpdateNotice({
   const label = appUpdateNoticeLabel(updateState)
   const actionLabel = appUpdatePrimaryActionLabel(updateState)
 
-  if (hidden || !label || dismissedNotice === noticeKey) return null
+  // Personal build: updates come from tooling/personal/update-personal.sh.
+  // The upstream "Download" would replace this build with the official one.
+  const personalBuild = true
+  if (personalBuild || hidden || !label || dismissedNotice === noticeKey) return null
 
   const runPrimaryAction = (): void => {
     if (updateState?.phase === 'available') {
