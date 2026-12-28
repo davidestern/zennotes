@@ -114,11 +114,20 @@ if [[ -d "$RES/app.asar.unpacked/node_modules" ]]; then
       dirs+=("$name")
     fi
   done
+  # Braces only expand with two or more entries; "{one}" matches nothing.
   UNPACK="$(IFS=,; echo "${dirs[*]}")"
+  if (( ${#dirs[@]} > 1 )); then UNPACK="{$UNPACK}"; fi
+  mv "$RES/app.asar.unpacked" "$WORK/unpacked"
 fi
 rm -rf "$RES/app.asar" "$RES/app.asar.unpacked"
 if [[ -n "$UNPACK" ]]; then
-  $ASAR pack "$WORK/asar" "$RES/app.asar" --unpack-dir "{$UNPACK}"
+  $ASAR pack "$WORK/asar" "$RES/app.asar" --unpack-dir "$UNPACK"
+  # asar drops the executable bit on unpacked files (font-list's helper needs
+  # it), so check the contents match and put the release's own copy back.
+  diff -r "$WORK/unpacked" "$RES/app.asar.unpacked" \
+    || die "unpacked files differ from the release"
+  rm -rf "$RES/app.asar.unpacked"
+  ditto "$WORK/unpacked" "$RES/app.asar.unpacked"
 else
   $ASAR pack "$WORK/asar" "$RES/app.asar"
 fi
